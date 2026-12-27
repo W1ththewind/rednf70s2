@@ -2,6 +2,14 @@
 // 事件 0x71 进行中且 (short)step == m_conditionEvent.m_field0 == 2 时推进晋级流程。
 void CConditionEventManager::ProcessCheckStepUp(CUser* user, short step)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK5_STEPUP_REWARD
+    struct StepUpGuard {
+        CUser* u;
+        ~StepUpGuard() { Myth70s2n::OnProcessCheckStepUpAfter(u); }
+    } stepUpGuard = { user };
+    (void)stepUpGuard;
+#endif
     if (!GlobalData::s_event_manager->GetRepeatEvent(0x71)->IsEventing((CUser*)0))
         return;
     int field0 = G_CDataManager()->m_conditionEvent.m_field0;

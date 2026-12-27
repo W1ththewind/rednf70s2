@@ -49,7 +49,13 @@ bool CPrivateStore::AddItem(PrivateStoreItem& item, int prevCountSlot)
         }
     }
 
+#if !remake_verify
+    // MYTH70S2N_PACK5_PSTORE_SLOTS
+    const int maxStoreSlot = Myth70s2n::Config::Get().expandPrivateStoreSlots ? 14 : 7;
+    if (item.m_field44 >= maxStoreSlot)
+#else
     if (item.m_field44 >= 7)
+#endif
     {
         LogManager::logFormat(1, "PrivateStore.cpp", __PRETTY_FUNCTION__, 0x566,
                               "CPrivateStore::AddItem slot_no(%d) ERROR",
@@ -108,7 +114,12 @@ bool CPrivateStore::AddItem(PrivateStoreItem& item, int prevCountSlot)
     // ORIG 经 CItem vtable 槽 +0x10 判定化身类道具，禁止私商上架。
     // [b28d-solo] ORIG 块序：IsAvatarItem（0x85c70dd 虚调段）在 IsTradeRestriction
     // （0x85c71xx lea 副本+0x33 段）之前 ⇒ 两块顺序照 ORIG 排列。
+#if !remake_verify
+    // MYTH70S2N_PACK5_PSTORE_AVATAR
+    if (!Myth70s2n::Config::Get().enableAvatarPrivateStore && itemInfo->IsAvatarItem())
+#else
     if (itemInfo->IsAvatarItem())
+#endif
     {
         LogManager::logFormat(1, "PrivateStore.cpp", __PRETTY_FUNCTION__, 0x5be,
                               "CPrivateStore::AddItem IsAvatarItem() ERROR item_id(%d), cash_price(%d)",

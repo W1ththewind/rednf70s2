@@ -65,6 +65,12 @@ extern int LineFunc(int, const char*, int, unsigned int);
 #include "CGlobalEffectManager.h"
 #include "CUserProc.h"   // APSystem::CUserProc::ClearActionAndSendtoUser 权威声明
 #include "CGuildServerProxy.h"   // CEventManager::GetRepeatEvent / CEventBase::IsEventing 权威声明
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
+#endif
 
 /* =========================================================================
  * ORIG 嵌套类型 stPutItemResult_t —— _putItemIntoUser/_notifyItemInfo 共用输出

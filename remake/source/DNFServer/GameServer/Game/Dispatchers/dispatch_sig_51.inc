@@ -75,11 +75,15 @@ int Dispatcher_DisJointAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
         throw static_cast<ENUM_ERROR>(0x13);
     }
 
+#if !remake_verify
+    // MYTH70S2N_PACK5_DISJOINT_UNLOCK (matches libmyth 0x08217f97 eb)
+#else
     // +0x37a: 虚调用 vtbl+0x24 = isEnableAvatarFunc(2)
     if (!(pItem->isEnableAvatarFunc(static_cast<ENUM_AVATAR_FUNC_FILTER>(2))))
     {
         throw static_cast<ENUM_ERROR>(0x17);
     }
+#endif
 
     // +0x3bf: GetAvatarItemMgrR()->GetExpireDate(item.m_addInfo2) != 0 → error 0x17
     if (user->getCurCharacInvenW()->GetAvatarItemMgrR()->GetExpireDate(item.m_addInfo2) != 0)

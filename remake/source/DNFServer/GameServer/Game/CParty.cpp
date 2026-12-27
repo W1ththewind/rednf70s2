@@ -102,6 +102,9 @@ typedef std::vector<MapInfo> MapInfoVec;
 #include "Quest.h"                   // check_clear_item/get_clear_itemlist（clear_reward）
 #if !remake_verify
 #include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
 #endif
 
 #include "CParty/cMember.inc"

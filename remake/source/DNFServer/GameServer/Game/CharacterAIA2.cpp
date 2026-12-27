@@ -18,6 +18,9 @@
 #include "EquipmentParameterInfo.h"  // EquipmentSkillDataUp + importSkillDataUp 声明
 #include "DNFLexWrapper.h"           // loadRDARScriptFile/getDirectoryPath/Scan*
 #include "CreatureScript.h"          // getElementName(ENUM_ELEMENT)
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 #include "CharacterAIA2/getItemRarity.inc"
 

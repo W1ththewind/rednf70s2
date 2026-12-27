@@ -532,6 +532,9 @@
 #include "Arad_StatisticsEventItemList.h"  // Arad_DataManager Singleton/needStatistics
 #if !remake_verify
 #include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack4NpcFavor.h"
+#endif
 #endif
 #include "CUser/SetUserManagerToolIP.inc"
 #include "CDoubleConnCheckServerProxy.h"

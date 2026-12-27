@@ -67,6 +67,10 @@ public:
     {
         return m_npcScript.m_favorableRelationShip.m_favorRate[mood];
     }
+#if !remake_verify
+    // MYTH70S2N_PACK4_GET_NPCSCRIPT
+    const NpcScript& getNpcScript() const { return m_npcScript; }
+#endif
 
 private:
     // +0x00: load 成功后回写的 NpcScript 首字（ORIG load 把 this+4 首字拷到 this）。

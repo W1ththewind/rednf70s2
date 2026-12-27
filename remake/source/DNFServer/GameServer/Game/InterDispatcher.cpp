@@ -255,6 +255,12 @@ char* NumberToString(unsigned int value, int radix);
 #include "CDataManager.h"         // CAutoMarketConditionsControl / GetAutoMarketContitionsControl(ORIG 实名拼写)
 #include "DBSelectCreateDnfUserInfo.h"
 #include "DBSelectPcroomDailyReward.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
+#endif
 #include "InterDispatcher/checkNewMemberHacklog.inc"
 
 // CAradRyosikaEvent 权威声明见 CAradRyosikaEvent.h（LinkClosureB-2 建立，

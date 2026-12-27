@@ -48,6 +48,12 @@
 #include "DB_LoadInventory.h"    // DB_LoadInventory::_GetTagCharacInven / _GetUserAvatar
 #include "GameTypes.h"           // cMyTrace
 #include "CInGameAdvertisementManager.h"  // InGameADManagerInstance（DB_NoticeIngameAdvertisement::dispatch）
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
+#endif
 // ORIG T 0x081090b4（u32 版；权威声明见 CInventory.h:535，本 TU 同款局部声明）
 char* NumberToString(unsigned int value, int radix);
 // ORIG 各 TU 一份 _ZL23GUILD_NAME_DOUBLE_CHECK（r 0x2）：公会名重复检查应答值。

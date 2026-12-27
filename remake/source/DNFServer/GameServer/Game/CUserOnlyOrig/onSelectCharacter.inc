@@ -50,6 +50,9 @@ SKIP_INC:;
     if (m_mcap.m_field1c < 0) m_mcap.m_field1c = 0;
 #if !remake_verify
     // MYTH70S2N_PACK3_ON_SELECT_CHARAC
+    // MYTH70S2N_PACK4_SELECT_FAVOR
+    if (Myth70s2n::Config::Get().enableNpcFavor)
+        Myth70s2n::SendNpcRelationShipFavor(this);
     Myth70s2n::OnSelectCharacterAfter(this);
 #endif
 }

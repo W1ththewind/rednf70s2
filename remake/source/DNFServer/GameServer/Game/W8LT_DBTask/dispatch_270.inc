@@ -4,6 +4,10 @@
 bool DB_LoadPowerWarStatueRanker::dispatch(int userIdx, int slot,
                                            Stream* stream)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK5_POWERWAR_RANKER
+    return Myth70s2n::HandleLoadPowerWarStatueRanker(userIdx, slot, stream);
+#endif
     (void)userIdx;
     (void)slot;
     (void)stream;

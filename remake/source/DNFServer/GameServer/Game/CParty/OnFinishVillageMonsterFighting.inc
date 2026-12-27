@@ -120,6 +120,11 @@ int CParty::OnFinishVillageMonsterFighting(CUser* user, bool flag)
                 packet.finalize(true);
                 members[i]->Send(packet);
                 members[i]->SetVillageAttackedReward(false);
+#if !remake_verify
+                // MYTH70S2N_PACK5_REVENGE_PARTY
+                Myth70s2n::FixRevengeDungeonEnterCondition(members[i], static_cast<unsigned char>(attackCount));
+                continue;
+#endif
                 // P175：ORIG 走 size()+operator[] 索引形（p167 MISS operator[]/size，
                 // EXTRA 迭代器族）；每次下标重取 G_CDataManager()（3 次独立调用）。
                 // P183 反向：ORIG 无 CUserCharacInfo* 具名缓存，两处调用点各自从

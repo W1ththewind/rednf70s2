@@ -64,6 +64,11 @@ bool Inter_LoadEtc::SetFatigue(CUser* user)
         }
 
         user->RecoverFatigue(0);                                        // ORIG T 0x08657ada
+#if !remake_verify
+        // MYTH70S2N_PACK4_FATIGUE_RESET
+        if (Myth70s2n::Config::Get().enableNpcFavor && user->getCurCharacR() != 0)
+            user->resetNPCRelationShipDailyData();
+#endif
         user->resetCurCharacMemberBonusFatigue();                       // ORIG T（恢复疲劳后清 bonus）
         user->ResetDailyQuest();
         user->ResetTrainingQuest();

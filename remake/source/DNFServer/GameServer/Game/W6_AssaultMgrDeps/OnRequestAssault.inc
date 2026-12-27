@@ -46,7 +46,12 @@ bool CAssaultMgr::OnRequestAssault(CUser* attacker, CUser* target, int* result)
             throw static_cast<ENUM_ERROR>(0x15);
         }
 
+#if !remake_verify
+        // MYTH70S2N_PACK5_STREET_PVP
+        if (!Myth70s2n::Config::Get().enableStreetPvp && !PowerWarOn())
+#else
         if (!PowerWarOn())
+#endif
         {
             // ORIG 082ee06e/082ee07b：attacker 的 AssaultedUserId vs target 的 unique_id
             // （旧实现两侧都取 target，真语义 bug）。

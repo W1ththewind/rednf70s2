@@ -53,6 +53,9 @@
 #include "TimerDispatcher.h"      // TimerCompleteLoadAssaultTimeout::registNextTimer
 #include "CGuildServerProxy.h"    // CEventManager::GetRepeatEvent / CEventBase::IsEventing
 #include "LogManager.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 #include "W6_AssaultMgrDeps/IsStayGate.inc"
 

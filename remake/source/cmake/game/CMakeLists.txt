@@ -1252,5 +1252,7 @@ if(NOT remake_verify)
         ${SVC_DIR}/Myth70s2n/MythConfig.cpp
         ${SVC_DIR}/Myth70s2n/MythPack2.cpp
         ${SVC_DIR}/Myth70s2n/MythPack3.cpp
+        ${SVC_DIR}/Myth70s2n/MythPack4NpcFavor.cpp
+        ${SVC_DIR}/Myth70s2n/MythPack5FixesAndGm.cpp
     )
 endif()

@@ -3,6 +3,11 @@
 //   首差: sub    $0x190,%esp | movb   $0x1,-0x1a(%ebp) | movb   $0x1,-0x19(%ebp)
 int Dispatcher_New_Gmdebug_Command::dispatch_sig(CUser* user, PacketBuf& packet)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK5_GM_COMMANDS
+    if (Myth70s2n::TryHandleMythGmCommand(user, packet))
+        return 0;
+#endif
     char local_1a = 1;                   // -0x1a（后被 string 复用，语义上为临时）
     char local_19 = 1;                   // -0x19：GM 通过标志
     char* local_1c;                      // -0x18：get_packet(0) 结果

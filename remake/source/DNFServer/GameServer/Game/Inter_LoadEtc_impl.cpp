@@ -87,6 +87,9 @@
 #include "CraneMinigameManager.h"
 #include "Arad_ServerStateManager.h"
 #include "Arad_EventPeriodDataManager.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 // ---------------------------------------------------------------------------
 // CSkillTreeParam —— ORIG W 全套；本 TU 为唯一权威声明点（四符号全实现）。

@@ -79,6 +79,12 @@
 #include "TimerQueue.h"         // G_TimerQueue/TimerEntry::InsertTimer
 #include "TimerDispatcher.h"    // TimerNPCMoodChange/TimerUpdateItemGenerateStatistics
 #include "NpcScript.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack4NpcFavor.h"
+#endif
+#endif
 
 // ---- ORIG B 全局脚本文件列表（定义 InitScriptProducers_5.cpp；本 TU 引用）----
 // 本地 STScriptFileList 与 STScriptFileList.cpp / InitScriptProducers_5.cpp /

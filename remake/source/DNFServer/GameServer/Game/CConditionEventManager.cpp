@@ -47,6 +47,12 @@
 #include "RDARScriptStringManager.h"
 #include "CMailBoxHelper.h"
 #include "PacketGuard.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
+#endif
 
 
 #include "CConditionEventManager/CConditionEventManager.inc"

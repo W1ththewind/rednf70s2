@@ -41,6 +41,9 @@
 #include <algorithm>
 #include <cstring>
 #include <cerrno>   // IsAreaNearEntranceDungeon 异常垫（ORIG strerror(errno)）
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 #include "CPrivateStoreMgr/IsTradeLimitAttachTypeItem.inc"
 
 // PCK_AUCTION_OPEN/CLOSE_PRIVATE_STORE_GA 均归一化到权威共享头（eliminate 伪镜像

@@ -28,6 +28,11 @@ int Dispatcher_UseVendingMachine::dispatch_sig(CUser* user, PacketBuf& packet)
     //   `test/je` 抛出 ⇒ 失败必须保持 invFull=true。
     // P0/N96：原 `register int ret asm("ebx")` 显式绑定已清除；纯 register
     // 存储类提示（P231）合法，用于复现 ORIG 的 %ebx 返回缓存形。
+#if !remake_verify
+    // MYTH70S2N_PACK5_VENDING_PREMIUM
+    if (Myth70s2n::CheckVendingMachinePremiumBlock(user, packet))
+        return 0;
+#endif
     register int ret;
     if ((bool)(user->get_state() != 3))
     {

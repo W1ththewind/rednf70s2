@@ -67,6 +67,12 @@
 #include "CUserPlayTimeStatisticMgr.h"  // 在线游玩时长统计（本批新建模）
 #include "CEventCreateDnf.h"            // CEventCreateDnf（CreateDnf 事件，Timer_CreateDnfDbLoad）
 #include "TaiwanInternal.h"             // Taiwan::internal_stream（DBSelectCreateDnfEventInfo）
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack4NpcFavor.h"
+#endif
+#endif
 
 #include "TimerDispatcher/PvPDieUserRevive.inc"
 #include "TimerDispatcher/_NS_NonClient_CheckResponse.inc"

@@ -40,6 +40,15 @@ static const int kBit = 8;
 
 #include "CMyFileLog.h"
 #include "CompoundEmblemDeps.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack4NpcFavor.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack5FixesAndGm.h"
+#endif
+#endif
+#endif
 #include "Dispatchers/isSetBit_Uint.inc"
 #include "Dispatchers/setBit_Uint.inc"
 #include "CEventScriptMng.h"   // EventClassify::CEventScriptMng / CEventEntity /

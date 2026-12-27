@@ -50,6 +50,10 @@ public:
     // ORIG _ZNK15CNPCDynamicInfo7getMoodEv W 0x08581910：
     // mov 0x4(%eax),%eax —— 直返 m_moodState（P32）。
     ENUM_NPC_MOOD getMood() const { return m_moodState; }
+#if !remake_verify
+    // MYTH70S2N_PACK4_GET_SCRIPT
+    const CNPCScript* getScript() const { return m_script; }
+#endif
 
 private:
     const CNPCScript* m_script;   // +0x00

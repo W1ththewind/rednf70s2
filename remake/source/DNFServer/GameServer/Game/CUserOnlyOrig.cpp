@@ -86,6 +86,9 @@
 #include "Myth70s2n/MythConfig.h"
 #if !remake_verify
 #include "Myth70s2n/MythPack3.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack4NpcFavor.h"
+#endif
 #endif
 #endif
 // ---- Wave6 补：本 TU 消费的外部符号最小声明（ORIG nm 实证；实现 owner 对应域批次）----

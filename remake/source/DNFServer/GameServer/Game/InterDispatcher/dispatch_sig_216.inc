@@ -69,6 +69,10 @@ int Inter_VillageAttackedEnd::dispatch_sig(CUser* /*user*/, char* data, int /*le
                 if (atkCnt > 2)
                     *reinterpret_cast<int*>(buf + 6) = 0x1e41;
 
+#if !remake_verify
+                // MYTH70S2N_PACK5_REVENGE_END
+                Myth70s2n::FixRevengeDungeonEnterCondition(target, atkCnt);
+#else
                 typedef std::vector<ConditionEnterRevenge> RevengeCondVec;
                 // ORIG 0x84df8e4/905/924/944 四处独立 G_CDataManager + 三次 vector::operator[]
                 //（p167 M=G_CDataManager×3 / vector[]×2）⇒ 逐字段重读（P157/P183），禁缓存引用。
@@ -90,6 +94,7 @@ int Inter_VillageAttackedEnd::dispatch_sig(CUser* /*user*/, char* data, int /*le
                     }
                 }
 #undef S207_REVENGE_CONDS
+#endif // MYTH70S2N_PACK5_REVENGE_END_CLOSE
             }
             else
             {   // ORIG 0x084df8c3 `cmpl $0x3,-0x20(%ebp); jne 0x084dfa5d`（Ghidra local_20 = get_state()）
