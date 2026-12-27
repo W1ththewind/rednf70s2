@@ -17,8 +17,13 @@ bool DNFFLib::CharacSetSwitch(char const* from, char const* to, char* src, char*
     size2 = string_size;
     cc = iconv(it, &SrcPtr, &size1, &DstPtr, &string_size);
     if (cc == (size_t)-1) {
+#if !remake_verify
+        iconv_close(it);
+        return 0;
+#else
         printf("iconv error : %s\n", strerror(errno));
         return 0;
+#endif
     }
     dst[size2 - string_size] = '\0';
     iconv_close(it);

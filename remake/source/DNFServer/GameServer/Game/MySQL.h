@@ -168,7 +168,11 @@ inline bool MySQL::get_int(int col, int& out)
     {
         return false;
     }
+#if !remake_verify
+    out = m_row[col] ? atoi(m_row[col]) : 0;
+#else
     out = atoi(m_row[col]);
+#endif
     return true;
 }
 
@@ -185,7 +189,11 @@ inline bool MySQL::get_uint(int col, unsigned int& out)
         return false;
     }
     // ORIG 0x080e235a：strtoul 结果先落 -0xc(%ebp) 槽再写入引用（局部物化）。
+#if !remake_verify
+    unsigned int v = m_row[col] ? (unsigned int)strtoul(m_row[col], 0, 10) : 0u;
+#else
     unsigned int v = (unsigned int)strtoul(m_row[col], 0, 10);
+#endif
     out = v;
     return true;
 }
