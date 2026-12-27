@@ -1,5 +1,8 @@
 void Inven_Item::reset()
 {
+#if !remake_verify
+    Myth70s2n::ResetEquipJewelData(this);
+#endif
     m_seal = 0;
     m_itemType = 0;
     m_attr = 0;

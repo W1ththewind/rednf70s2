@@ -20,6 +20,9 @@
 // 行为不变（同一字符串常量）。
 #include <string.h>               // memset/strncpy/strlen
 #include "DisPatcherCore.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include "CUser.h"
 #include "CParty.h"
 #include "GameWorld.h"

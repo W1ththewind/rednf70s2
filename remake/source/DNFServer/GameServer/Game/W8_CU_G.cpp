@@ -13,6 +13,9 @@
 // ============================================================================
 
 #include "CUser.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include "Inven_Item.h"
 #include "CDataManager.h"                    // G_CDataManager / getItemList(+0x0c)
 #include "GlobalData.h"                      // s_systemTime_/s_capchaDataManager/

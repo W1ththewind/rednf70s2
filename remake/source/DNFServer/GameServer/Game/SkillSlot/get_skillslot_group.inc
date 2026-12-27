@@ -1,5 +1,9 @@
 int SkillSlot::get_skillslot_group(int slot) const
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableRetroSkillWindow)
+        return Myth70s2n::GetRetroSkillSlotGroup(slot);
+#endif
     int group = 6;
     if (slot < 6)
     {

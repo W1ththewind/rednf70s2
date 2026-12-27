@@ -16,6 +16,9 @@
 #include <string.h>
 
 #include "CSkill.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include "CDataManager.h"
 
 #include "CSkill/clear.inc"

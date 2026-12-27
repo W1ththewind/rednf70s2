@@ -17,6 +17,9 @@
 //            SetSequenceNo((ushort)getSeq())。
 //   getSeq   W 0x088947e2：++m_seq；若 (unsigned)m_seq > 0xea5f 则归零；返回。
 #include "ItemGloballyUniqueIdentifierGenerator.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include <time.h>   // time（generate SetDatetime）
 
 #include "ItemGloballyUniqueIdentifierGenerator/reset.inc"

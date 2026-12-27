@@ -26,6 +26,10 @@
 //   = 4.1 冗余 regmove（同 GiveEquipItemsReturnUser 惯例）⇒ 维持 N（155/154，gap +1）。
 bool CUser::reqSendMailCertify()   // [b28d-Main·P292] unsigned int→bool
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableEquipJewel)
+        return false;
+#endif
     if (GlobalData::s_capchaDataManager.isEmpty())
     {
         return 0;

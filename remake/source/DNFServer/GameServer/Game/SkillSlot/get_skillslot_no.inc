@@ -1,6 +1,10 @@
 int SkillSlot::get_skillslot_no(_Mastered_skill* buf, int skillIdx, int group,
                                 bool checkCombo) const
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableRetroSkillWindow)
+        return Myth70s2n::GetRetroSkillSlotNoBuf(this, buf, skillIdx, group, checkCombo);
+#endif
     if (m_parent == 0)
     {
         return -1;

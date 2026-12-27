@@ -6,6 +6,9 @@ int CInventory::AddAvatarItem(int itemIdx, int avatarUid, bool b, char c, char d
     // （ORIG 0x08509c2d `movsbl -0x64(%ebp),%edx`，-0x64 是第 5 参 d 的溢出槽，
     // 序言 0x08509bb3 `mov 0x1c(%ebp),%ecx; mov %cl,-0x64`；c 在 -0x60）。
     // 残余 1 = 间接 call 寄存器角色互换（N7）+ 槽残差。
+#if !remake_verify
+    d = 3; // 70s2n parity (hookCInventory__AddAvatarItem 0x0e50d3)
+#endif
     CItem* pItem = G_CDataManager()->find_item(itemIdx);
     if (pItem == 0 || !pItem->IsAvatarItem())
     {

@@ -29,6 +29,9 @@
 // 语义字段：m_registeredItems/m_waitAssignItems/m_tempKeyCounter/m_emblemEnduranceMap
 //          /m_enduranceUpdateMap。
 #include "CAvatarItemMgr.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include "AvatarRechargeServer.h"
 #include "GameTypes.h"
 #include "CDataManager.h"

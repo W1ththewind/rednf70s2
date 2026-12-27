@@ -47,7 +47,12 @@ int SkillSlot::refund_skill(int skillIdx, int level, int job, int firstGrow,
         return -1;
     }
     int group = skill->get_group();
+#if !remake_verify
+    const int blockedGroup = Myth70s2n::Config::Get().enableRetroSkillWindow ? 5 : 4;
+    if (group == blockedGroup)
+#else
     if (group == 4)
+#endif
     {
         result = 7;
         return -5;

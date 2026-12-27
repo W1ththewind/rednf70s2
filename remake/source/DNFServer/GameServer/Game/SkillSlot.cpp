@@ -18,6 +18,9 @@
 #include <utility>
 
 #include "SkillSlot.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 #include "CSkill.h"
 #include "LogManager.h"
 #include "CDataManager.h"

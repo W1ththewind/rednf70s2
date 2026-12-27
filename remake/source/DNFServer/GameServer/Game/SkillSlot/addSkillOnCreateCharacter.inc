@@ -37,8 +37,14 @@ void addSkillOnCreateCharacter(_Mastered_skill* skill, int job)
         {
             continue;
         }
+#if !remake_verify
+        const bool retro = Myth70s2n::Config::Get().enableRetroSkillWindow;
+        int start = retro ? 0xa0 : 0;
+        int end = retro ? 0xc6 : 0;
+#else
         int start = 0;
         int end = 0;
+#endif
         if (s->is_active_skill())
         {
             start = 0;
@@ -54,6 +60,25 @@ void addSkillOnCreateCharacter(_Mastered_skill* skill, int job)
         }
         if (!foundEmpty)
         {
+#if !remake_verify
+            if (retro)
+            {
+                switch (s->get_group())
+                {
+                case 0: start = 0x08; end = 0x2e; break;
+                case 1: start = 0x2e; end = 0x54; break;
+                case 2: start = 0x54; end = 0x7a; break;
+                case 3: start = 0x7a; end = 0xa0; break;
+                case 4: start = 0xa0; end = 0xc6; break;
+                default:
+                    start = 0xa0; end = 0xc6;
+                    cMyTrace(__PRETTY_FUNCTION__, 0x549, 5)(
+                        "add skill no group %d", s->get_group());
+                    break;
+                }
+            }
+            else
+#endif
             switch (s->get_group())
             {
             case 0:

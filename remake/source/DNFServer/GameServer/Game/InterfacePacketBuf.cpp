@@ -11,6 +11,9 @@
 //     不会再截断函数。改动 include 顺序会改 codegen。
 // ============================================================================
 #include "InterfacePacketBuf.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 
 #include "InterfacePacketBuf/InterfacePacketBuf.inc"
 

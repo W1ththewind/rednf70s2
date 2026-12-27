@@ -12,7 +12,10 @@
 // ============================================================================
 #include "NOTIPacketStruct.h"  // _NotiAdvanceAltarUpdateRidable（1126 行发送用）
 #include "Arad_InternalDispatcher.h"  // ARAD::DISPATCHER::make_internal_stream_jpn / ENUM_INTERNALPACKET_JPN
-#include "MoreTypes.h"            // arad::SigAradJumpingCharacter（AradJumpingCharacter dispatch_sig 完整类型）
+#include "MoreTypes.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif            // arad::SigAradJumpingCharacter（AradJumpingCharacter dispatch_sig 完整类型）
 #include "TaiwanInternal.h"        // Taiwan::internal_stream（P2PHolePunching process）
 #include "PvPTypes.h"              // CMTRand（Dispatcher_UseVendingMachine ctor）
 #include "CPartyTelePort.h"        // CPartyTelePort::send_teleport_status/process_teleport/reset_teleport_data
@@ -929,6 +932,10 @@ inline char* resBytes(CMDPacketStruct::STBaseResponse& r) { return reinterpret_c
 #include "Dispatchers/dtor_Dispatcher_UseJewel.inc"
 #include "Dispatchers/dispatch_sig_11.inc"
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableEquipJewel)
+        return Myth70s2n::HandleUseJewel(user, packet);
+#endif
     // ORIG 0x08217bd6 帧 sub $0x288：除 4 个实参槽外还有 0x270 字节未使用局部（P31 dead local）。
     char __orig_dead[624];
     return LineFunc(0xc9e2,

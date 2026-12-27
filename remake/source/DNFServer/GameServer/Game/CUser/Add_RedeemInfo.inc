@@ -1,6 +1,10 @@
 // b28d-lane5 N封顶: N82/P112 槽号分配 | ORIG 0x086472c0 | _ZN5CUser14Add_RedeemInfoERK10Inven_Itemib
 int CUser::Add_RedeemInfo(const Inven_Item& item, int count, bool isRedeem)
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableEquipJewel)
+        return 0;
+#endif
     // ORIG 0x086472c0：GetCharacExpandData(6)->isAddableFilter(item)，可加则记录历史并 AddRedeemList
     Redeem_Item::CRedeemItem* cdata =
         (Redeem_Item::CRedeemItem*)GetCharacExpandData((ENUM_CHARAC_EXPAND_TYPE)6);

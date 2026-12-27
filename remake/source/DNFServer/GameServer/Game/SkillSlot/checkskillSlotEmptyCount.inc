@@ -14,7 +14,12 @@ int SkillSlot::checkskillSlotEmptyCount(int& out)
         return 0;
     }
     int emptyCount = 0;
+#if !remake_verify
+    const int quickLim = Myth70s2n::Config::Get().enableRetroSkillWindow ? 9 : 6;
+    for (int i = 0; i < quickLim; ++i)
+#else
     for (int i = 0; i < 6; ++i)
+#endif
     {
         if (buf[i].m_index == 0)
         {

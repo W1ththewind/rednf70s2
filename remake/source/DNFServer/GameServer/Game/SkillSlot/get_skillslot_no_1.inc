@@ -2,6 +2,10 @@ int SkillSlot::get_skillslot_no(int skillIdx, int group,
                                 ENUM_SKILL_TREE_KIND kind,
                                 bool checkCombo) const
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableRetroSkillWindow)
+        return Myth70s2n::GetRetroSkillSlotNo(this, skillIdx, group, (int)kind, checkCombo);
+#endif
     if (m_parent == 0)
     {
         return -1;

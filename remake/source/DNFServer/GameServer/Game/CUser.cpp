@@ -12,6 +12,9 @@
 // ============================================================================
 #include "CEventScriptMng.h"   // EventClassify::CEventScriptMng（FatigueUp/set_server_fatigue_count）
 #include "GameRand.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 // ============================================================================
 // df_game_r 还原 —— CUser（G1-3 批次，在线用户会话聚合根）
 // 布局见 CUser.h；本文件按 ORIG 反汇编（docs/class_func_reports/CUser.md）

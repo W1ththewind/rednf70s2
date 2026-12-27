@@ -28,7 +28,12 @@ bool SkillSlot::moveComboSkillExtensionQuickSlot(int skillIdx, int level,
     else
     {
         slot = insert_skill(skillIdx, group, 0, kind, 1);
+#if !remake_verify
+        const int quickMin = Myth70s2n::Config::Get().enableRetroSkillWindow ? 9 : 6;
+        if (slot >= quickMin && slot <= 0xc5)
+#else
         if (slot >= 6 && slot <= 0xc5)
+#endif
         {
             buf[slot].m_level = (char)level;
         }

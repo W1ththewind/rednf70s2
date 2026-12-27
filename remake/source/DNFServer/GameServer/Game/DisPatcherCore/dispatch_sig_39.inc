@@ -2,6 +2,11 @@
 int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
 
 {
+#if !remake_verify
+    int mythRes = 0;
+    if (Myth70s2n::HandleAddSocketToEquip(user, packet, mythRes))
+        return mythRes;
+#endif
     MSG_ADD_SOCKET_TO_AVATAR msg;
     // [b28e-L5] P171/P232 死写入照抄：ORIG 0x0821a428 在 ctor 之后发
     // `movl $0x0,-0x28(%ebp)`（= msg 槽尾 -0x3d+0x15 之后的 4B 局部，全函数
@@ -23,6 +28,10 @@ int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
 
     CInventory* inven = user->getCurCharacInvenW();
     Inven_Item avatarItem = inven->GetInvenSlot(2, (int)msg.m_slotA);   // space=2 avatar
+#if !remake_verify
+    if (!Myth70s2n::Config::Get().enableEquipJewel)
+    {
+#endif
     if (avatarItem.isEmpty())
     {
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 4);
@@ -33,6 +42,9 @@ int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 4);
         return 0;
     }
+#if !remake_verify
+    }
+#endif
 
     Inven_Item cubeItem;                                              // ORIG ctor + 内联逐字段拷贝
     cubeItem = inven->GetInvenSlot(1, (int)msg.m_slotB);              // space=1 inventory
@@ -60,7 +72,11 @@ int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 4);
         return 0;
     }
+#if !remake_verify
+    if (!Myth70s2n::Config::Get().enableEquipJewel && !avatarItem.isAvatarItemType())
+#else
     if (!avatarItem.isAvatarItemType())
+#endif
     {
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 0x11);
         return 0;
@@ -74,13 +90,21 @@ int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
             (source->get_grade() == stackable->get_grade())
             && source->IsAvatarItem();
     }
+#if !remake_verify
+    if (!Myth70s2n::Config::Get().enableEquipJewel && !okSource)
+#else
     if (!okSource)
+#endif
     {
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 0x11);
         return 0;
     }
     CEquipItem* equip = static_cast<CEquipItem*>(source);
+#if !remake_verify
+    if (!Myth70s2n::Config::Get().enableEquipJewel && equip->check_eType('\b'))
+#else
     if (equip->check_eType('\b'))
+#endif
     {
         user->SendCmdErrorPacket((ENUM_CMDPACKET)0xd1, 0x11);
         return 0;
@@ -94,7 +118,11 @@ int Dispatcher_AddSocketToAvatar::dispatch_sig(CUser* user, PacketBuf& packet)
         return 0;
     }
     const int socketType = stackable->m_vec3a0[0];
+#if !remake_verify
+    bool slotOk = Myth70s2n::Config::Get().enableEquipJewel;
+#else
     bool slotOk = false;                                              // ORIG local_d(-0x9)
+#endif
     // [K6-DpcSigBig L5] ORIG 0x0821a8e4..0x0821a917：三臂均为「bool 物化
     // （`mov $1,%eax; jmp; mov $0,%eax` + 二次 `test %al,%al; je`）后**条件
     // 赋 true**」（`movb $0x1,-0x9(%ebp)`）；旧形 `slotOk = <cond>` 只出

@@ -20,4 +20,7 @@ void Inven_Item::setCopy(const Inven_Item& other)
     m_random = other.m_random;
     m_upgradeSep = other.m_upgradeSep;
     m_reserved = other.m_reserved;
+#if !remake_verify
+    Myth70s2n::CopyEquipJewelData(this, &other);
+#endif
 }

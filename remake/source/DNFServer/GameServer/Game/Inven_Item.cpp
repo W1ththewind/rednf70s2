@@ -14,6 +14,9 @@
 // 布局/函数形态以 ORIG 反汇编为准（AE 口径：调用目标归一）。
 
 #include "Inven_Item.h"
+#if !remake_verify
+#include "MythPack2.h"
+#endif
 
 // ORIG 全局（0x943ddc0）：空槽模板。定义于本 TU 顶部 —— ORIG 的
 // _GLOBAL__I_g_emptySlot @ 0x0850d0cb 位于 Inven_Item 内联函数群首部，

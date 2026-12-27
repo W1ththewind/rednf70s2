@@ -35,10 +35,18 @@ int SkillSlot::skill_move(unsigned char slot1, unsigned char slot2, int job)
     {
         return 1;
     }
+#if !remake_verify
+    const int blockedGroup = Myth70s2n::Config::Get().enableRetroSkillWindow ? 5 : 4;
+    if (group1 == blockedGroup || group2 == blockedGroup)
+    {
+        return 0x13;
+    }
+#else
     if (group1 == 4 || group2 == 4)
     {
         return 0x13;
     }
+#endif
     bool canMove = false;
     if (buf[slot1].m_index == 0 && buf[slot2].m_index != 0)
     {

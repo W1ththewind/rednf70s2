@@ -1,6 +1,14 @@
 // ORIG 0x83507e8：组号重排（flag → 3；0..3 按 count 改 1/0；4 → 2）
 void CSkill::reform_ui_group_no(int& uiGroupNo, bool flag, int count)
 {
+#if !remake_verify
+    if (Myth70s2n::Config::Get().enableRetroSkillWindow)
+    {
+        if (get_index() == 0xc5)
+            uiGroupNo = 4;
+        return;
+    }
+#endif
     if (flag)
     {
         uiGroupNo = 3;

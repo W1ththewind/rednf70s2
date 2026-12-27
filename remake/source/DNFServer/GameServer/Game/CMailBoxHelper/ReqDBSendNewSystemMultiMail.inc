@@ -10,6 +10,15 @@ int CMailBoxHelper::ReqDBSendNewSystemMultiMail(const char* pSender,
                                                 bool bA)
 {
     // ORIG 0x08556b68
+#if !remake_verify
+    if (nCount > 0xa)
+    {
+        ReqDBSendNewSystemMultiMail(pSender, itemBase + 0xa, nCount - 0xa,
+                                    nA, nCharacNo, pTitle, nTitleLen, nB,
+                                    nServerGroup, bA);
+        nCount = 0xa;
+    }
+#endif
     if (nCount > 0xa || nCount == 0)
         return 0x11;
     CStreamGuard guard(GlobalData::s_stream_pool->Acquire("MailBox.cpp", 0x917), true);

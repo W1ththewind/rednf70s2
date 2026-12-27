@@ -57,7 +57,11 @@ void CUser::send_skill_info()
         if (getGuildMemberGrade() && getGuildMemberGrade() &&
             guild->m_skills[i].m_field0 > 0xc7)
         {
+#if !remake_verify
+            packet.put_byte(i + (Myth70s2n::Config::Get().enableRetroSkillWindow ? 0xc4 : 0x8a));
+#else
             packet.put_byte(i + 0x8a);
+#endif
             packet.put_byte(guild->m_skills[i].m_field0);
             packet.put_byte((signed char)guild->m_skills[i].m_field4);
             totalCount0++;
@@ -104,7 +108,11 @@ void CUser::send_skill_info()
         if (getGuildMemberGrade() && getGuildMemberGrade() &&
             guild->m_skills[i].m_field0 > 0xc7)
         {
+#if !remake_verify
+            packet.put_byte(i + (Myth70s2n::Config::Get().enableRetroSkillWindow ? 0xc4 : 0x8a));
+#else
             packet.put_byte(i + 0x8a);
+#endif
             packet.put_byte(guild->m_skills[i].m_field0);
             packet.put_byte((signed char)guild->m_skills[i].m_field4);
             totalCount0++;
