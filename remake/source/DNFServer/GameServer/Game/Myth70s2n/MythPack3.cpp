@@ -439,8 +439,10 @@ int GetCharacExData(int characNo, unsigned char* outBuf, int bufLen)
     if (!db->fetch())
         return 0;
 
-    int readLen = db->get_binary(0, outBuf, bufLen);
-    return readLen;
+    if (!db->get_binary(0, outBuf, bufLen))
+        return 0;
+    const int binLen = db->get_binary_length(0);
+    return (binLen > bufLen) ? bufLen : binLen;
 }
 
 bool SaveCharacExData(int characNo, const unsigned char* data, int len)
