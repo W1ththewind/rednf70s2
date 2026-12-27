@@ -119,7 +119,7 @@ dnf_service(manager
         ${YASSL}/src/yassl_imp.cpp
         ${YASSL}/src/yassl_int.cpp
         # ---- mysqlclient 的 zlib trees.o（位于 libmysqlclient.a 之前）----
-        ${SRC_ROOT}/../build/manager/mysqlclient/trees.o
+        ${CMAKE_BINARY_DIR}/../manager/mysqlclient/trees.o
     INCLUDES
         "-I${COMMON}" "-I${SVC_DIR}" "-I${PACKET}/include"
         "-I${SHARED}" "-I${SHARED}/common/include"
@@ -155,7 +155,7 @@ dnf_service(manager
         "${SVC_DIR}/QueryCounter.cpp|-B${DF_CC1P446}/"
         "${SVC_DIR}/TcpNetSystem.cpp|-B${DF_CC1P446}/"
     LIBS
-        ${SRC_ROOT}/../build/manager/mysqlclient/libmysqlclient.a
+        ${CMAKE_BINARY_DIR}/../manager/mysqlclient/libmysqlclient.a
         ${DF_C6ROOT}/usr/lib/gcc/x86_64-redhat-linux/4.4.4/32/libstdc++.a
         ${DF_C6ROOT}/usr/lib/gcc/x86_64-redhat-linux/4.4.4/32/libgcc_eh.a
         ${DF_C5R52I}/usr/lib/gcc/i386-redhat-linux/4.1.1/libstdc++.a
@@ -184,7 +184,7 @@ foreach(f IN LISTS YASSL_CORE)
 endforeach()
 
 # ---- MySQL Connector/C 6.0.2 客户端静态库（build/manager/mysqlclient）----
-if(NOT EXISTS ${SRC_ROOT}/../build/manager/mysqlclient/libmysqlclient.a)
+if(NOT EXISTS ${CMAKE_BINARY_DIR}/../manager/mysqlclient/libmysqlclient.a)
     message(FATAL_ERROR
         "缺少 build/manager/mysqlclient/libmysqlclient.a\n"
         "三方库由 source/cmake/third_party 统一构建，请改用统一入口：\n"

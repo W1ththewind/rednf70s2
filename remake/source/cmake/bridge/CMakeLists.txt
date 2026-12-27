@@ -89,13 +89,13 @@ dnf_service(bridge
         ${YASSL}/src/yassl_imp.cpp
         ${YASSL}/src/yassl_int.cpp
         # ---- mysqlclient 的 zlib trees.o（位于 libmysqlclient.a 之前）----
-        ${DNF_SRC}/../build/manager/mysqlclient/trees.o
+        ${CMAKE_BINARY_DIR}/../manager/mysqlclient/trees.o
     INCLUDES
         -isystem${MYSQL}/include
     DEFINES
         -D_GNU_SOURCE -std=gnu++98 -pthread
     LIBS
-        ${DNF_SRC}/../build/manager/mysqlclient/libmysqlclient.a
+        ${CMAKE_BINARY_DIR}/../manager/mysqlclient/libmysqlclient.a
         # [2026-09-14] 改用 c6root 驱动（--sysroot -nostdlib）后 C++ 运行时不再由宿主
         #   驱动隐式带上 ⇒ 显式列出 libgcc；zlib 也必须放在对象之后。
         # [2026-09-15] ORIG df_bridge_r 的 NEEDED 含 libstdc++.so.6（动态），原先误链静态
@@ -127,7 +127,7 @@ endforeach()
 # ---- MySQL Connector/C 6.0.2 客户端静态库（与 manager 共用 build-mysqlclient.sh）----
 # 产物目录与 manager 相同（build/manager/mysqlclient）——这是脚本 OUT 的硬编码口径。
 # 若已存在则不再挂 custom target：避免与并行构建的 manager 同时 ar 同一个归档。
-if(NOT EXISTS ${DNF_SRC}/../build/manager/mysqlclient/libmysqlclient.a)
+if(NOT EXISTS ${CMAKE_BINARY_DIR}/../manager/mysqlclient/libmysqlclient.a)
     message(FATAL_ERROR
         "缺少 build/manager/mysqlclient/libmysqlclient.a\n"
         "三方库由 source/cmake/third_party 统一构建，请改用统一入口：\n"

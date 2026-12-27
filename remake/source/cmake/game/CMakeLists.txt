@@ -1193,8 +1193,8 @@ dnf_service(game
         # OpenSSL3 static needs ZSTD/secure_getenv stubs on C6-era link (verify already uses this .o)
         ${CMAKE_CURRENT_LIST_DIR}/../../../../toolchains/libcrypto32/stub/openssl3_c6_shim.o
         -Wl,--whole-archive
-        ${CMAKE_CURRENT_LIST_DIR}/../../../build/manager/mysqlclient/libmysqlclient.a
-        ${CMAKE_CURRENT_LIST_DIR}/../../../build/manager/yassl/libyassl.a
+        ${CMAKE_BINARY_DIR}/../manager/mysqlclient/libmysqlclient.a
+        ${CMAKE_BINARY_DIR}/../manager/yassl/libyassl.a
         -Wl,--no-whole-archive
         # [2026-09-14 · 真 FreeType 静态链入] ORIG 内置 **FreeType 2.4.8**（调试路径串
         #   `/root/f248/include/freetype/...` 实证），模块集 = tt + sfnt + smooth + raster
@@ -1238,3 +1238,17 @@ dnf_service(game
 )
 
 target_compile_options(game PRIVATE -std=gnu++0x)
+
+# ---- [Myth70s2n] native 70s2n parity module ----
+option(DNF_DIAG "Enable packet/charlist hex diagnostics" OFF)
+if(DNF_DIAG)
+    target_compile_definitions(game PRIVATE DNF_DIAG=1)
+else()
+    target_compile_definitions(game PRIVATE DNF_DIAG=0)
+endif()
+if(NOT remake_verify)
+    target_include_directories(game PRIVATE ${SVC_DIR}/Myth70s2n)
+    target_sources(game PRIVATE
+        ${SVC_DIR}/Myth70s2n/MythConfig.cpp
+    )
+endif()

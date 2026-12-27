@@ -3548,11 +3548,16 @@ break;
                 }
                 else
                 {
+#if !remake_verify
+    GetItemCategory(script); // ORIG 0x089b9988 ignores return value (70s2n megaphone_heartbeat.stk 'auction free')
+    break;
+#else
     if (!GetItemCategory(script))
     {
         return false;
     }
 break;
+#endif
                 }
             case 0x291e:  // "[usable game server type]"
                 if (!__inited)

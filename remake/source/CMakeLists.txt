@@ -102,6 +102,7 @@ set(DNF_SERVICES "" CACHE STRING "为空 = 构建全部；否则分号分隔的�
 # 两种模式的差异只体现在编译/链接方式；源码里可用 `#if remake_verify` 分支。
 # ---------------------------------------------------------------------------
 option(remake_verify "ON=逐字节 identical（GCC 4.x）；OFF=宿主最新 LTS GCC（语义等价）" OFF)
+option(DNF_DIAG "Enable packet/charlist hex diagnostics in modern route" OFF)
 
 function(dnf_expected_cxx_wrapper _svc _mode _variant _out)
     if(_svc STREQUAL "game")
@@ -131,7 +132,7 @@ function(dnf_add_service _svc _mode _variant)
     # 不显式传入会让 `if(remake_verify)` 走错分支）
     if(NOT remake_verify)
         # 现代路线：不传 4.x 工具链/包装，直接用宿主 g++（最新 LTS）
-        set(_cfg_args -Dremake_verify=OFF)
+        set(_cfg_args -Dremake_verify=OFF -DDNF_DIAG=${DNF_DIAG})
         if(DNF_ASAN)
             list(APPEND _cfg_args -DDNF_ASAN=ON)
         endif()

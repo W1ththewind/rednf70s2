@@ -29,6 +29,9 @@
 // 细节分支以「推断」标注。
 
 #include "CEnvironment.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 #include "StreamDeps.h"
 #include "CLog.h"
 #include "CShutdowManager.h"

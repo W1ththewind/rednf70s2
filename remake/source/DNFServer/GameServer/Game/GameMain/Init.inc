@@ -114,6 +114,9 @@ bool Init(int argc, char** argv)
     okTrace(" %s Success",
             G_CEnvironment()->m_serverEnvir.m_garenaPublickey.c_str());
     CodePage::initCodePage();
+#if !remake_verify
+    Myth70s2n::Config::Get().Load("./myth.cfg");
+#endif
 
     // ORIG 82a0bc5..：各启动阶段 cMyTrace(5-arg) 记录 + 失败即 abort（返回 0）。
     // 此前重建忽略多数返回值（带病启动），现按 ORIG 逐阶段补失败处理与 trace 日志。

@@ -33,7 +33,7 @@ set(AUCTIONHDR  "${AUCTION}/auction_header")
 # 改为在 SOURCES 里直接列入 ${MYSQLCLIENT_A} 与 yaSSL 源码（照 df_manager_r 写法）。
 set(MYSQL      "${DNF_SRC}/Library3rd/MySQL")
 set(YASSL      "${MYSQL}/extlib/yassl")
-set(MYSQLCLIENT_DIR "${DNF_SRC}/../build/manager/mysqlclient")
+set(MYSQLCLIENT_DIR "${CMAKE_BINARY_DIR}/../manager/mysqlclient")
 set(MYSQLCLIENT_A   "${MYSQLCLIENT_DIR}/libmysqlclient.a")
 if(NOT EXISTS "${MYSQLCLIENT_A}")
     message(FATAL_ERROR
