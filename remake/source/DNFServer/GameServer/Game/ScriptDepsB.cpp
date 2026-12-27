@@ -25,6 +25,12 @@
 #include "CTitleBook.h"             // stTitleSection / stTitleRewardBasis 族
 #include "DNFLexWrapper.h"          // loadRDARScriptFile/ScanType/ScanInt/ScanStr/ScanFloat
 #include "LogManager.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 // ============================================================================
 // Etc/EtcParameter.etc 常量定义（ORIG BSS：g_physicalDamageRateConst_ 等，

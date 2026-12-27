@@ -10,6 +10,14 @@
 // + avg 具名 ⇒ 帧 0x38 全等。
 bool CParty::setStandardDimensionLevel(CDungeon const* dungeon)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK3_STD_DIM_LEVEL
+    if (Myth70s2n::Config::Get().enableChampionMode &&
+        m_battleField.m_standardDimensionLevel != 0)
+    {
+        return true;
+    }
+#endif
     (void)dungeon;
     // [b28d-solo-CPartyDepsD2] ORIG 0x0859f612 五槽照抄：char 死标志 -0x19
     // （isGMUser()!=0 时置 1，从不读取）；sum -0x18 / avg -0x14 / count -0x10 /

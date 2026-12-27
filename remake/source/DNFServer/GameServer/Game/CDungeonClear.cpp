@@ -23,6 +23,9 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 namespace WongWork
 {

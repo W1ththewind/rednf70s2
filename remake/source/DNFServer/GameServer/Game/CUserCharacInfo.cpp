@@ -43,6 +43,12 @@
 #include "CExpertJob.h"   // expert_job::CExpertJob 完整类型（IsBusyDisjointStore 用 GetType）
 #include "ServerParameterScript.h"   // IncFatigueBatteryCharging/DieCurCharac 经 CDataManager+0x68 实例
 #include "GameWorld.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 // _Charac_info 布局视图（CharacInfoFields，0x14d1）见 CUserCharacInfo.h；
 // 此处仅保留访问别名。ORIG 经完整类型直接成员寻址，本 TU 以同布局视图等价。

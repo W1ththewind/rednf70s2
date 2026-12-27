@@ -13,6 +13,14 @@
 // 全头部声明（P212）反多一条 movb（210）⇒ N82/N98 槽分配族。P167 CLEAR（29=29）。
 void CParty::DungeonPermission(int param)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK3_HEROIC_PERM
+    if (Myth70s2n::Config::Get().enableHeroDifficulty)
+    {
+        Myth70s2n::HandleDungeonPermissionHeroic(this, param);
+        return;
+    }
+#endif
     // P52：ORIG 0x085b1300 先把 m_dungeonIndex 物化 %ebx 跨 G_CDataManager call。
     CDungeon* dungeon = G_CDataManager()->find_dungeon(
         m_battleField.m_dungeonIndex);

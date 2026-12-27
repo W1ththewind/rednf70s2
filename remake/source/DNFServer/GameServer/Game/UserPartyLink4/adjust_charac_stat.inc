@@ -29,6 +29,13 @@ void CUser::adjust_charac_stat()
     // （对齐 peel 1B/2B + rep movsl + 尾 2B/1B，共 40 条、无 memcpy call）⇒
     // 源码必须是结构整体赋值让 4.4 展开；写 memcpy 恒退化为 `call memcpy`（gap -35 根因）。
     *current = calc;
+#if !remake_verify
+    // MYTH70S2N_PACK3_ADJUST_STAT
+    if (Myth70s2n::Config::Get().enableCharacBaseStat)
+    {
+        Myth70s2n::OnAdjustCharacStatAfter(this);
+    }
+#endif
 
     cMyTrace(__PRETTY_FUNCTION__, 0x44d7, 0)(
         "after adjust stat(%s(%d) : %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d)",

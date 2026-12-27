@@ -30,6 +30,12 @@
 #include "STExpertJobScript.h"
 #include "PacketGuard.h"
 #include "CInventory.h"
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 // ---- _Charac_info +0x29 低 4 位有符号位域（ORIG：movzbl; shl $4; sar $4,%al）----
 struct _Charac_info_nibble_field

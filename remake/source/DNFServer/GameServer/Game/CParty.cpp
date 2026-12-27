@@ -100,6 +100,9 @@ typedef std::vector<MapInfo> MapInfoVec;
 #include "CEnvironment.h"            // G_CEnvironment / get_channel_no
 #include "STExpReward.h"             // set_clear_reward_exp_parameter 局部结构
 #include "Quest.h"                   // check_clear_item/get_clear_itemlist（clear_reward）
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 #include "CParty/cMember.inc"
 

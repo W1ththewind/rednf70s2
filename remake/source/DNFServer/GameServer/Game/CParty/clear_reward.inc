@@ -195,11 +195,16 @@ void CParty::clear_reward(int param)
             continue;
         }
 
+#if !remake_verify
+        // MYTH70S2N_PACK3_CLEAR_REWARD_BYPASS (matches libmyth clear_reward+0x75f eb 48)
+        user->EventDungeonClearReward(m_battleField.m_pDungeon->m_vec86c);
+#else
         if (m_battleField.m_pDungeon->m_entryRestrictFlag != 0 &&
             user->IsDeleteEventDungeonInvitation())
         {
             user->EventDungeonClearReward(m_battleField.m_pDungeon->m_vec86c);
         }
+#endif
         if (G_CDataManager()->getNewRankIndex(param) < 3)
         {
             APSystem::CUserProc::ClearActionAndSendtoUser(
@@ -421,8 +426,13 @@ void CParty::clear_reward(int param)
         if (m_battleField.m_pDungeon->m_villageAttackEventFlag != 0)
         {
             Inven_Item eventItem;
+#if !remake_verify
+            // MYTH70S2N_PACK3_VILLAGE_ATTACK_ITEM (matches libmyth G_CDataManager()+0x50c = 0x28e75d)
+            eventItem.m_addInfo = 0x28e75d;
+#else
             eventItem.m_addInfo =
                 G_CDataManager()->m_serverParameter.m_field4a4;  // +0x50c
+#endif
             G_CDataManager()->m_itemList->create_item(
                 static_cast<ENUM_ITEM_CREATE_TYPE>(1), eventItem, 1);
             goldCardItems[0].reset();

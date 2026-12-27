@@ -15,6 +15,9 @@
 #include <string.h>
 #include "TowerOfDespairStatistic_Key.h"  // 权威 Key（CDungeon.cpp 定义 ctor）
 #include <vector>
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 #include "CPartyDepsD2/IsCollectDungeonStatistic.inc"
 

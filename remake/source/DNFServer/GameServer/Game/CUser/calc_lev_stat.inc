@@ -25,6 +25,20 @@ void CUser::calc_lev_stat(_Additioal_info& info)
             (signed char)getCurCharFirstGrowType(),
             (signed char)getCurCharSecondGrowType());                   // 二转
 
+#if !remake_verify
+    // MYTH70S2N_PACK3_CALC_LEV_STAT
+    const int baseCap  = Myth70s2n::Config::Get().enableCharacBaseStat ? 17 : 14;
+    const int firstCap = Myth70s2n::Config::Get().enableCharacBaseStat ? 47 : 49;
+    for (int level = 1; get_charac_level() > level; ++level)
+    {
+        if (level <= baseCap)
+            info.add(*(const _Additioal_info*)statBase);
+        else if (level <= firstCap)
+            info.add(*(const _Additioal_info*)statFirst);
+        else
+            info.add(*(const _Additioal_info*)statSecond);
+    }
+#else
     for (int level = 1; get_charac_level() > level; ++level)
     {
         if (level <= 14)
@@ -34,4 +48,5 @@ void CUser::calc_lev_stat(_Additioal_info& info)
         else
             info.add(*(const _Additioal_info*)statSecond);
     }
+#endif
 }

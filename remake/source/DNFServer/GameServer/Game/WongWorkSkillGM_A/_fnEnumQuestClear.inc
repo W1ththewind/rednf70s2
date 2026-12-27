@@ -42,6 +42,12 @@ bool CSkillChanger::_fnEnumQuestClear(unsigned int questIdx, char* args)
     CUser* user = *reinterpret_cast<CUser**>(args);
     args += 4;                            // ORIG 0x0860a727-0x0860a72d：第 6 组读后亦自增
 
+#if !remake_verify
+    // MYTH70S2N_PACK3_ENUM_QUEST_FILTER
+    if (Myth70s2n::Config::Get().enableCharacBaseStat &&
+        (user == 0 || !user->getCurCharacQuestR()->isClearQuest(static_cast<int>(questIdx))))
+        return true;
+#endif
     Quest const* quest = G_CDataManager()->find_quest(static_cast<int>(questIdx));
     if (quest == 0)
         return true;

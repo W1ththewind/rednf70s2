@@ -38,6 +38,9 @@
 #include "InterfacePacketBuf.h"    // put_header / put_byte / finalize
 #include "CEventScriptMng.h"       // EventClassify::CEventScriptMng::process_level_up_reward
 #include "Quest.h"               // Quest / RewardItemInfo 完整类型
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 // ----------------------------------------------------------------------------
 // ORIG W 模板（本 TU 消费；符号 0x081b48da/<int> 0x081b4a66 / 0x081b495d）：

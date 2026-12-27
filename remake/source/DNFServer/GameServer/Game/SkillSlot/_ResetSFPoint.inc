@@ -1,5 +1,13 @@
 void CSkillChanger::_ResetSFPoint(CUser* user, ENUM_SKILL_TREE_KIND kind)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK3_RESET_SFP
+    if (Myth70s2n::Config::Get().enableCharacBaseStat)
+    {
+        Myth70s2n::ResetSFPoint(user, static_cast<int>(kind));
+        return;
+    }
+#endif
     if (user->get_charac_level() <= 0x31)
     {
         return;

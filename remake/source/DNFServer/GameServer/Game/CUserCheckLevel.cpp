@@ -26,6 +26,12 @@
 #include "Packet_Monitor_Max_Level_BroadCast.h"  // 0x177e/0x28 包（ORIG W ctor 0x8694560）
 
 #include <string.h>
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 #include "CUserCheckLevel/_check_level_up.inc"
 

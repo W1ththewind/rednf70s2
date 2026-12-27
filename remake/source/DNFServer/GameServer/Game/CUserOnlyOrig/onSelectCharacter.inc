@@ -48,4 +48,8 @@ SKIP_INC:;
     if (spareCount > 8) m_mcap.m_field1c -= 0x14;
     if (get_pvp_grade() > 9) m_mcap.m_field1c -= 0x14;
     if (m_mcap.m_field1c < 0) m_mcap.m_field1c = 0;
+#if !remake_verify
+    // MYTH70S2N_PACK3_ON_SELECT_CHARAC
+    Myth70s2n::OnSelectCharacterAfter(this);
+#endif
 }

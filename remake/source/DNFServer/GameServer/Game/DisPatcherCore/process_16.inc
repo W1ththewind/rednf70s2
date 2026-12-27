@@ -8,6 +8,14 @@
 int DisPatcher_SelectDungeon::process(CUser* user, MSG_BASE& msg, ParamBase& param)
 
 {
+#if !remake_verify
+    // MYTH70S2N_PACK3_CHAMPION_SELECT
+    if (Myth70s2n::Config::Get().enableChampionMode)
+    {
+        Myth70s2n::OnSelectDungeonBefore(
+            user, *reinterpret_cast<MSG_SELECT_DUNGEON*>(&msg));
+    }
+#endif
     stSelectDungeonParam& out = static_cast<stSelectDungeonParam&>(param);
 
     out.m_4 = check_error(user, msg, param);
@@ -41,7 +49,12 @@ int DisPatcher_SelectDungeon::process(CUser* user, MSG_BASE& msg, ParamBase& par
     //   [0x081c8210,0x081c82d5) 经全函数 BFS 可达性证明零入边（含 get_user/get_acc_id/
     //   logFormat 0x198a/leave_user/DisConnSig）⇒ ORIG 运行期恒不执行该体。按 P337 恒假
     //   volatile 守卫复刻（唯一写点=常量 0，读点后 jcc 恒取），块内容原样保留。
+#if !remake_verify
+    // MYTH70S2N_PACK3_PRACTICE_GUARD
+    volatile bool deadHackUserGuard = !Myth70s2n::Config::Get().enablePracticeMode;
+#else
     volatile bool deadHackUserGuard = false;
+#endif
     if (static_cast<unsigned char>(req.m_field11) == 1 && deadHackUserGuard)
     {
         for (int i = 0; i <= 3; ++i)

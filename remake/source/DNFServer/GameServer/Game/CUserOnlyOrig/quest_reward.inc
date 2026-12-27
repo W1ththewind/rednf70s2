@@ -451,7 +451,12 @@ int CUser::quest_reward(int questId, int selectIdx, int repeatN)
         // [CoBatchD 2026-09-11 负结论·已回滚] 补 ORIG 具名 int 槽（0x086707b4
         // `movzbl %al,%eax` / 0x086707b7 `mov %eax,-0x30(%ebp)`）实测 **2153→2155 反劣**
         // （4.4 额外发 movzbl+store 但未消掉别处差异）⇒ 回滚，维持直调。
+#if !remake_verify
+        // MYTH70S2N_PACK3_QUEST_REWARD_DIFF
+        AddDungeonClear(dungeonId, Myth70s2n::Config::Get().enableHeroDifficulty ? 4 : 3);
+#else
         AddDungeonClear(dungeonId, 3);
+#endif
         PacketGuard dp;
         dp.put_header(0, 5);
         dp.put_short(1);

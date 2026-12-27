@@ -1,5 +1,13 @@
 void CSkillChanger::_ResetSkillPoint(CUser* user, ENUM_SKILL_TREE_KIND kind)
 {
+#if !remake_verify
+    // MYTH70S2N_PACK3_RESET_SP
+    if (Myth70s2n::Config::Get().enableCharacBaseStat)
+    {
+        Myth70s2n::ResetSkillPoint(user, static_cast<int>(kind));
+        return;
+    }
+#endif
     // b28d-solo-SkillSlot 判词（AE 40=40）：修法 = 加法右操作数 `(int)` 收窄。
     // GetSpAtLevelUp 返回 unsigned int，与左操作数 int 异型时 4.4 发
     // `lea (%ebx,%eax,1),%eax; mov %eax,%ebx`（+1 条）；ORIG 4.1 为 `add %eax,%ebx`。

@@ -50,6 +50,12 @@ bool CUser::_fnStatQuestClear(unsigned int questIdx, char* context)
         *(std::vector<std::pair<int, int> >**)context;
     context += 4;
 
+#if !remake_verify
+    // MYTH70S2N_PACK3_STAT_QUEST_FILTER
+    if (Myth70s2n::Config::Get().enableCharacBaseStat &&
+        (user == 0 || !user->getCurCharacQuestR()->isClearQuest((int)questIdx)))
+        return 1;
+#endif
     Quest* q = G_CDataManager()->find_quest((int)questIdx);
     if (q == 0)
         return 1;

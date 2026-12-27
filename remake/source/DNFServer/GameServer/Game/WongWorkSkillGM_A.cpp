@@ -22,6 +22,9 @@
 #include "CDataManager.h"       // find_quest / get_level_exp
 #include "CMyFileLog.h"         // AppendGM_Sys 日志
 #include "CGuildServerProxy.h"  // WongWork::CGMAccounts / stGMInfo_t 权威声明
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 namespace WongWork
 {

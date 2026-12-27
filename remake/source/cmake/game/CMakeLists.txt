@@ -1251,5 +1251,6 @@ if(NOT remake_verify)
     target_sources(game PRIVATE
         ${SVC_DIR}/Myth70s2n/MythConfig.cpp
         ${SVC_DIR}/Myth70s2n/MythPack2.cpp
+        ${SVC_DIR}/Myth70s2n/MythPack3.cpp
     )
 endif()

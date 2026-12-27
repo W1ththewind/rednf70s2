@@ -18,27 +18,30 @@ int CDungeonClear::AradfromString(CUser* pUser, const char* str)
         int dungeonIdx = atoi(parts[0].c_str());
         int diff = atoi(parts[1].c_str());
 
+#if !remake_verify
+        // MYTH70S2N_PACK3_ARAD_DIFF4
+        const bool heroicEnabled = Myth70s2n::Config::Get().enableHeroDifficulty;
+        if (!heroicEnabled && diff == 4)
+            diff = 3;
+#else
         if (diff == 4)
             diff = 3;
+#endif
 
         CDungeon* pDungeon = G_CDataManager()->find_dungeon(dungeonIdx);
         unsigned char questCleared = 0;
-        // [L6S3] questId 须为 int（与 CDungeon::getHeroesRequiredQuest 返回同型，
-        // 赋值处无转换）；isClearedQuest 形参是 unsigned ⇒ 调用点留一次
-        // int→unsigned 转换。此异型是 ORIG `084841ae mov -0xc(%ebp),%ebx`
-        //（实参升格 callee-saved 跨 receiver call 保活）+ `084841bc add $0x4,%eax`
-        // 的成因；4.4 用 P274/P290 同族「实参侧转换」旋钮复现：探针
-        // /tmp/probe_ebx.cpp f6（int + 隐式）与 f2（int + 显式 cast）逐条同形。
         int questId = 0;
         if (pDungeon)
             questId = pDungeon->getHeroesRequiredQuest();
         if (questId != 0)
         {
-            // UserQuest::m_cleared @+0x0004（CUser.h 权威布局）——具名访问，
-            // 禁裸偏移（ORIG 0x084841bc `add $0x4,%eax` 即 &m_cleared）。
             questCleared = pUser->getCurCharacQuestR()->m_cleared.isClearedQuest(questId);
             if (questCleared != 0)
-                diff = 3;   // ORIG 0x8484169：quest 已清 → 强制 diff=3
+#if !remake_verify
+                diff = heroicEnabled ? 4 : 3;
+#else
+                diff = 3;
+#endif
         }
 
         std::map<short, char>::iterator mit = m_map.find((short)dungeonIdx);

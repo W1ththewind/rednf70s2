@@ -29,7 +29,20 @@ int importSpPerLevelReferenceTable(const char* path, stSpPerLevelTable& table)
                 value = ScanInt(&ok);
                 if (!ok)
                     break;
+#if !remake_verify
+                // MYTH70S2N_PACK3_SP_TABLE
+                if (Myth70s2n::Config::Get().enableCharacBaseStat)
+                {
+                    Myth70s2n::RecordSpTableEntry(value);
+                    table.push_back(0);
+                }
+                else
+                {
+                    table.push_back(value);
+                }
+#else
                 table.push_back(value);                // 仅数值位入表
+#endif
             }
         }
     }

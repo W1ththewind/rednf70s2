@@ -30,6 +30,12 @@
 #include "InterfacePacketBuf.h"
 #include "LogManager.h"
 #include "CQuickPartyRewardManager.h"  // QuickParty::RewardData_Param/Result
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 namespace
 {

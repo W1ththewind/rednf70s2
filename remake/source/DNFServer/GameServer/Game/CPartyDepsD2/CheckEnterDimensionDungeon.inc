@@ -11,6 +11,15 @@ int CParty::CheckEnterDimensionDungeon(CDungeon const* dungeon, unsigned char& f
                                        bool checkMinParty)
 {
     const int memberCount = get_member_count();
+#if !remake_verify
+    // MYTH70S2N_PACK3_CHECK_DIM_ENTER
+    if (Myth70s2n::Config::Get().enableChampionMode &&
+        static_cast<unsigned int>(m_battleField.m_standardDimensionLevel) <= 64u &&
+        memberCount > 1)
+    {
+        checkMinParty = false;
+    }
+#endif
     // [b28d-solo-CPartyDepsD2] ORIG 0x0859f1f4 `movsbl %al,%eax; sub $0x1,%eax;
     // mov %eax,-0x10` ⇒ 源码为 (signed char)get_dimension_possible() - 1（同
     // CParty.cpp:1497 族）；券字节索引随之为 0xeb9+dimIdx。

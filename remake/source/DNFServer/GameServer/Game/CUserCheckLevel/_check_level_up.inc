@@ -57,6 +57,13 @@ bool CUser::_check_level_up(int expAdd, int& sp, int& sfp,
     // ORIG +0x087 的 je 落点是 +0x600（循环条件块，物理位于函数尾部）：
     // 首次进入前先判条件 ⇒ 原码是 while 前置条件，而非 for(;;)+尾部 break
     // （后者至少多执行一次循环体 = 真语义差异）。
+#if !remake_verify
+    // MYTH70S2N_PACK3_EXP_SP_LVLUP
+    if (Myth70s2n::Config::Get().enableCharacBaseStat)
+    {
+        Myth70s2n::OnCheckLevelUpBefore(this, expAdd);
+    }
+#endif
     while (expAdd > 0 && nextLevel <= 0x55)                   // 循环头 +0x0cd
     {
         // 经验区间：bottom=当前级经验下界，top=目标级经验上界。

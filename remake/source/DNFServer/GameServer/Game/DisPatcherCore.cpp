@@ -57,6 +57,12 @@
 #include "CStatisticServerProxy.h"  // statistc_proxy::add 发送代理
 #include "../Statics/StatisticProxy.h"  // StatisticsPacket 权威布局
 #include <stdarg.h>              // va_list（statistc_proxy::add 可变参）
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 #include "DisPatcherCore/read.inc"
 

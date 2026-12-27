@@ -530,6 +530,9 @@
 #include "CStreamGuard.h"                  // CStreamGuard（SendAradEventItemLog）
 #include "StreamPool.h"                    // GlobalData::s_stream_pool->Acquire
 #include "Arad_StatisticsEventItemList.h"  // Arad_DataManager Singleton/needStatistics
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 #include "CUser/SetUserManagerToolIP.inc"
 #include "CDoubleConnCheckServerProxy.h"
 // DisConnSig / prepareDisconnect 统计与退出落库依赖

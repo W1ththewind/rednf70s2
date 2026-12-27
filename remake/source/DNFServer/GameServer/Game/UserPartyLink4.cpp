@@ -44,6 +44,12 @@
 #include "LogManager.h"
 #include "PacketGuard.h"
 #include "ServerParameterScript.h"  // GetEscaladeTutorialReward
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#if !remake_verify
+#include "Myth70s2n/MythPack3.h"
+#endif
+#endif
 
 // ORIG 文件级枚举（同 CGameManager.cpp 模式；值 0 = 公会经验书 hardcode item）。
 enum ENUM_HARDCODE_ITEM
