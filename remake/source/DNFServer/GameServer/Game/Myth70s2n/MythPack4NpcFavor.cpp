@@ -18,6 +18,7 @@
 #include "../RDARScriptStringManager.h"
 #include "../TimerQueue.h"
 
+#include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 #include <utility>
@@ -66,6 +67,12 @@ struct GiveGiftResp44
 #pragma pack(pop)
 
 // Dedicated main-thread MySQL handle to taiwan_cain (mirrors libmyth.so mysql_cain)
+pthread_mutex_t s_cainDbMutex = PTHREAD_MUTEX_INITIALIZER;
+struct ScopedCainLock {
+    pthread_mutex_t* m;
+    explicit ScopedCainLock(pthread_mutex_t* mtx) : m(mtx) { pthread_mutex_lock(m); }
+    ~ScopedCainLock() { pthread_mutex_unlock(m); }
+};
 MySQL* s_mysqlCain = NULL;
 bool   s_mysqlCainWarned = false;
 
@@ -125,6 +132,7 @@ MySQL* EnsureCainDb()
 
 int LoadNpcFavorBlob(int characNo, NpcFavorSlot outSlots[kMaxFavorableNpcs])
 {
+    ScopedCainLock cainLock(&s_cainDbMutex); // load
     MySQL* db = EnsureCainDb();
     if (db == NULL)
         return 0;
@@ -143,6 +151,7 @@ int LoadNpcFavorBlob(int characNo, NpcFavorSlot outSlots[kMaxFavorableNpcs])
 
 bool SaveNpcFavorBlob(int characNo, const NpcFavorSlot slots[kMaxFavorableNpcs])
 {
+    ScopedCainLock cainLock(&s_cainDbMutex); // save
     MySQL* db = EnsureCainDb();
     if (db == NULL)
         return false;
@@ -596,10 +605,13 @@ int HandleGiveGiftToNpc(CUser* user, PacketBuf& packet)
         slots[slotIdx].favorExp = curFavor;
     }
 
-    const unsigned short nextDailyCount = static_cast<unsigned short>(slots[slotIdx].dailyGiftCount + 1);
+    // MYTH70S2N_M6_DAILY_GIFT_FIX: allow full maxDaily gifts/day and
+    // do not increment dailyGiftCount on rejection or delete_item failure.
+    const unsigned short curDailyCount = slots[slotIdx].dailyGiftCount;
     const unsigned short maxDaily = script->getNpcScript().m_favorableRelationShip.m_maxGiftPerDay;
+    unsigned short updatedDailyCount = curDailyCount;
 
-    if (nextDailyCount >= maxDaily)
+    if (curDailyCount >= maxDaily)
     {
         resp.noRewardFlag = 1;
         resp.levelChange = 0;
@@ -615,11 +627,9 @@ int HandleGiveGiftToNpc(CUser* user, PacketBuf& packet)
                                  static_cast<eItemDelReason>(0xa), true))
         {
             user->SendCmdErrorPacket(static_cast<ENUM_CMDPACKET>(0x114), 1);
-            slots[slotIdx].favorExp = curFavor;
-            slots[slotIdx].dailyGiftCount = nextDailyCount;
-            SaveNpcFavorBlob(characNo, slots);
             return 0;
         }
+        updatedDailyCount = static_cast<unsigned short>(curDailyCount + 1);
 
         CNPCScriptList* scriptList = dm->m_npcScriptList;
         const int oldLevel = scriptList->getFavorLevel(curFavor);
@@ -764,7 +774,7 @@ int HandleGiveGiftToNpc(CUser* user, PacketBuf& packet)
     user->Send(pkt);
 
     slots[slotIdx].favorExp = curFavor;
-    slots[slotIdx].dailyGiftCount = nextDailyCount;
+    slots[slotIdx].dailyGiftCount = updatedDailyCount;
     SaveNpcFavorBlob(characNo, slots);
     return 0;
 }

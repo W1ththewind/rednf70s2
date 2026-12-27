@@ -46,6 +46,9 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 // ---------------------------------------------------------------------------
 // 外部 DB 请求类最小声明区（owner=DB 域批次，定义不在本批）；

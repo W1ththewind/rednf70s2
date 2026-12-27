@@ -37,6 +37,15 @@ bool CUser::gain_exp_sp(int exp, int& sp, int& sfp,
     {
         exp = 0;
     }
+#if !remake_verify
+    // MYTH70S2N_M6_EXP_RATE
+    const int mythExpRate = Myth70s2n::Config::Get().expRatePercent;
+    if (exp > 0 && mythExpRate > 0 && mythExpRate != 100)
+    {
+        long long scaled = (static_cast<long long>(exp) * static_cast<long long>(mythExpRate)) / 100LL;
+        exp = (scaled > 0x7FFFFFFFLL) ? 0x7FFFFFFF : static_cast<int>(scaled);
+    }
+#endif
     // b28d-solo-W8_CU_G：ORIG 0x0866a4xx 对形参直读两次
     // `cmpl $1,0x18(%ebp)…; cmpl $2,0x18(%ebp)`（无槽往返，P0）⇒ 去 reasonVal
     // 具名局部，使用点内联 cast 表达式。
@@ -48,7 +57,16 @@ bool CUser::gain_exp_sp(int exp, int& sp, int& sfp,
     incPlayExpAdd(exp);
 
     bool levelUp = false;
+#if !remake_verify
+    // MYTH70S2N_M6_GAIN_MAX_LEVEL
+    const int mythMaxLevel =
+        (Myth70s2n::Config::Get().maxLevelOverride > 0)
+            ? Myth70s2n::Config::Get().maxLevelOverride
+            : 0x55;
+    if (get_charac_level() < mythMaxLevel)
+#else
     if (get_charac_level() < 0x55)
+#endif
     {
         levelUp = _check_level_up(exp, sp, sfp, reason, param);
         // b28d-solo-W8_CU_G：ORIG 0x0866a5xx getCurCharacSkillR() 结果直接作 receiver

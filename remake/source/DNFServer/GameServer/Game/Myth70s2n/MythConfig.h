@@ -25,11 +25,13 @@ struct Config
     bool allowPrivateGeoIP;          // 放行私网GeoIP (default: 1)
     unsigned int overDamageLimit;    // 单次伤害上限 (0 = 保持原版 700000)
     int maxLevelOverride;            // 最高等级上限 (0 = 保持原版)
+    int expRatePercent;              // 经验倍率百分比 (100 = 保持原版 1.0x)
 
     bool loaded;
     std::string configPath;
 
     Config();
+    void ResetDefaults();
     static Config& Get();
     bool Load(const char* path = "./myth.cfg");
     void DumpToStdout() const;

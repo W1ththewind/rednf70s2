@@ -44,23 +44,29 @@ bool ParseBool(const std::string& v)
 }  // namespace
 
 Config::Config()
-    : enableHeroDifficulty(true),
-      enableRetroSkillWindow(true),
-      enableEquipJewel(true),
-      suppressAvatarJewelSocket(true),
-      enableNpcFavor(true),
-      enableCharacBaseStat(true),
-      enableChampionMode(true),
-      enableAvatarPrivateStore(false),
-      enablePracticeMode(true),
-      enableStreetPvp(true),
-      expandPrivateStoreSlots(false),
-      allowPrivateGeoIP(true),
-      overDamageLimit(0),
-      maxLevelOverride(0),
-      loaded(false),
-      configPath("./myth.cfg")
+    : configPath("./myth.cfg")
 {
+    ResetDefaults();
+}
+
+void Config::ResetDefaults()
+{
+    enableHeroDifficulty = true;
+    enableRetroSkillWindow = true;
+    enableEquipJewel = true;
+    suppressAvatarJewelSocket = true;
+    enableNpcFavor = true;
+    enableCharacBaseStat = true;
+    enableChampionMode = true;
+    enableAvatarPrivateStore = false;
+    enablePracticeMode = true;
+    enableStreetPvp = true;
+    expandPrivateStoreSlots = false;
+    allowPrivateGeoIP = true;
+    overDamageLimit = 0;
+    maxLevelOverride = 0;
+    expRatePercent = 100;
+    loaded = false;
 }
 
 Config& Config::Get()
@@ -71,7 +77,10 @@ Config& Config::Get()
 
 bool Config::Load(const char* path)
 {
-    configPath = (path && path[0]) ? path : "./myth.cfg";
+    // Copy path before ResetDefaults() so self-reload (Load(configPath.c_str())) is safe.
+    std::string targetPath = (path && path[0]) ? path : "./myth.cfg";
+    ResetDefaults();
+    configPath = targetPath;
     std::ifstream ifs(configPath.c_str());
     if (!ifs.is_open())
     {
@@ -138,6 +147,8 @@ bool Config::Load(const char* path)
             overDamageLimit = static_cast<unsigned int>(std::strtoul(val.c_str(), 0, 10));
         else if (key == "\xE6\x9C\x80\xE9\xAB\x98\xE7\xAD\x89\xE7\xBA\xA7\xE4\xB8\x8A\xE9\x99\x90" || key == "max_level_override")
             maxLevelOverride = std::atoi(val.c_str());
+        else if (key == "\xE7\xBB\x8F\xE9\xAA\x8C\xE5\x80\x8D\xE7\x8E\x87\xE7\x99\xBE\xE5\x88\x86\xE6\xAF\x94" || key == "exp_rate_percent")
+            expRatePercent = std::atoi(val.c_str());
     }
 
     loaded = true;
@@ -151,7 +162,7 @@ void Config::DumpToStdout() const
         "[Myth70s2n] Native 70s2n parity config (%s, loaded=%d): "
         "hero=%d retroSkill=%d equipJewel=%d noAvatarSocket=%d npcFavor=%d "
         "characStat=%d champion=%d avatarStall=%d practice=%d streetPvp=%d "
-        "stall13=%d privGeoIP=%d dmgCap=%u maxLv=%d\n",
+        "stall13=%d privGeoIP=%d dmgCap=%u maxLv=%d expRate=%d%%\n",
         configPath.c_str(), loaded ? 1 : 0,
         enableHeroDifficulty ? 1 : 0,
         enableRetroSkillWindow ? 1 : 0,
@@ -166,7 +177,8 @@ void Config::DumpToStdout() const
         expandPrivateStoreSlots ? 1 : 0,
         allowPrivateGeoIP ? 1 : 0,
         overDamageLimit,
-        maxLevelOverride);
+        maxLevelOverride,
+        expRatePercent);
 }
 
 }  // namespace Myth70s2n

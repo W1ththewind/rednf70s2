@@ -14,6 +14,7 @@
 #include "../PacketTypes.h"
 #include "../SkillSlot.h"
 
+#include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 #include <vector>
@@ -26,6 +27,12 @@ namespace
 
 // Dedicated main-thread MySQL handle to the `fd` database (mirrors libmyth.so
 // mysql_fd so we never race with DBThread handles in GlobalData::s_db_mgr).
+pthread_mutex_t s_fdDbMutex = PTHREAD_MUTEX_INITIALIZER;
+struct ScopedFdLock {
+    pthread_mutex_t* m;
+    explicit ScopedFdLock(pthread_mutex_t* mtx) : m(mtx) { pthread_mutex_lock(m); }
+    ~ScopedFdLock() { pthread_mutex_unlock(m); }
+};
 MySQL* s_mysqlFd = NULL;
 bool   s_mysqlFdTriedInit = false;
 
@@ -366,7 +373,11 @@ void OnCheckLevelUpBefore(CUser* user, int expAdd)
         return;
 
     unsigned char lvl = static_cast<unsigned char>(user->get_charac_level());
-    if (lvl == 0)
+    // MYTH70S2N_M6_SP_MAX_LEVEL
+    const int maxLvl = (Config::Get().maxLevelOverride > 0)
+                           ? Config::Get().maxLevelOverride
+                           : 85;
+    if (lvl == 0 || static_cast<int>(lvl) >= maxLvl)
         return;
 
     const int curExp = user->get_charac_exp();
@@ -384,7 +395,7 @@ void OnCheckLevelUpBefore(CUser* user, int expAdd)
         CheckExpSpByLevel(user, nextMaxExp, lvl, curExp);
 
     int prevMax = nextMaxExp;
-    while (lvl < 85)
+    while (static_cast<int>(lvl) < maxLvl)
     {
         ++lvl;
         int curNextMax = dm->get_level_exp(lvl + 1);
@@ -421,6 +432,7 @@ int GetCharacExData(int characNo, unsigned char* outBuf, int bufLen)
     if (outBuf == NULL || bufLen < 0x30)
         return 0;
 
+    ScopedFdLock fdLock(&s_fdDbMutex); // get
     MySQL* db = EnsureFdDb();
     if (db == NULL)
         return 0;
@@ -450,6 +462,7 @@ bool SaveCharacExData(int characNo, const unsigned char* data, int len)
     if (data == NULL || len <= 0)
         return false;
 
+    ScopedFdLock fdLock(&s_fdDbMutex); // save
     MySQL* db = EnsureFdDb();
     if (db == NULL)
         return false;

@@ -64,7 +64,16 @@ bool CUser::_check_level_up(int expAdd, int& sp, int& sfp,
         Myth70s2n::OnCheckLevelUpBefore(this, expAdd);
     }
 #endif
+#if !remake_verify
+    // MYTH70S2N_M6_MAX_LEVEL
+    const int mythMaxLevel =
+        (Myth70s2n::Config::Get().maxLevelOverride > 0)
+            ? Myth70s2n::Config::Get().maxLevelOverride
+            : 0x55;
+    while (expAdd > 0 && nextLevel <= mythMaxLevel)
+#else
     while (expAdd > 0 && nextLevel <= 0x55)                   // 循环头 +0x0cd
+#endif
     {
         // 经验区间：bottom=当前级经验下界，top=目标级经验上界。
         bottom = G_CDataManager()->get_level_exp(get_charac_level());  // -0x2c

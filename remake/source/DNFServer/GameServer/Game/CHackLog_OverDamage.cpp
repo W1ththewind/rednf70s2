@@ -17,6 +17,9 @@
 #include "CParty.h"     // m_dungeon / m_battleField 视图
 #include "CDungeon.h"   // get_min_level/get_index
 #include "CBattle_Field.h"   // get_dungeon_diff
+#if !remake_verify
+#include "Myth70s2n/MythConfig.h"
+#endif
 
 // [R12fixG2 修正 · ④#5] ORIG @0x08c10c68 raw 逐项（7×u32）：
 //   58 02 00 00 | 08 07 00 00 | 10 0e 00 00 | a8 61 00 00 | d8 d6 00 00 | 70 11 01 00 | 60 ae 0a 00

@@ -86,5 +86,12 @@ void CHackLog_OverDamage::GetDungeonLimitDamageAndHackType(
                 ratio * divisor));
         type = static_cast<WongWork::ENUM_HACKTYPE>(
             _S_KILL_MONSTER_OVER_DAMAGE_HACK_TYPE[sectionIdx]);
+#if !remake_verify
+        // MYTH70S2N_M6_OVER_DAMAGE
+        const unsigned int cfgLim =
+            static_cast<unsigned int>(Myth70s2n::Config::Get().overDamageLimit);
+        if (cfgLim > 0 && limit < cfgLim)
+            limit = cfgLim;
+#endif
     }
 }

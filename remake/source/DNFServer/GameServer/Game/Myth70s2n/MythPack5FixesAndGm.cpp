@@ -1,4 +1,5 @@
 #include "MythPack5FixesAndGm.h"
+#include "MythConfig.h"
 #include "MythPack3.h"
 #include "MythPack4NpcFavor.h"
 
@@ -6,6 +7,7 @@
 #include "../CEnvironment.h"
 #include "../CGM_Manager.h"
 #include "../CGuildServerProxy.h"
+#include "../CHackLog_OverDamage.h"
 #include "../CInventory.h"
 #include "../CPowerManager.h"
 #include "../CStreamGuard.h"
@@ -18,6 +20,7 @@
 #include "../PacketBuf.h"
 #include "../PacketGuard.h"
 
+#include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -29,6 +32,14 @@ namespace
 
 // Dedicated MySQL handle to `d_guild` for power_war_statue_ranker
 // (mirrors libmyth.so mysql_guild @ ebx+0x2a20).
+// Thread-safety guard: s_mysqlGuild is shared between DB thread
+// (W8LT_DBTask::dispatch_270) and Main thread (//fd_ranker set).
+pthread_mutex_t s_guildDbMutex = PTHREAD_MUTEX_INITIALIZER;
+struct ScopedGuildLock {
+    pthread_mutex_t* m;
+    explicit ScopedGuildLock(pthread_mutex_t* mtx) : m(mtx) { pthread_mutex_lock(m); }
+    ~ScopedGuildLock() { pthread_mutex_unlock(m); }
+};
 MySQL* s_mysqlGuild = NULL;
 bool   s_mysqlGuildWarned = false;
 
@@ -86,7 +97,7 @@ MySQL* EnsureGuildDb()
     return s_mysqlGuild;
 }
 
-bool GetRankerData(int rankers[3])
+bool GetRankerDataLocked(int rankers[3])
 {
     rankers[0] = 0;
     rankers[1] = 0;
@@ -113,12 +124,22 @@ bool GetRankerData(int rankers[3])
     return db->exec(true);
 }
 
-bool SaveRankerData(const int rankers[3])
+bool GetRankerData(int rankers[3])
 {
+    ScopedGuildLock lock(&s_guildDbMutex);
+    return GetRankerDataLocked(rankers);
+}
+
+bool UpdateRankerSlot(int pos, int characNo)
+{
+    ScopedGuildLock lock(&s_guildDbMutex);
+    int rankers[3] = {0, 0, 0};
+    if (!GetRankerDataLocked(rankers))
+        return false;
+    rankers[pos - 1] = characNo;
     MySQL* db = EnsureGuildDb();
     if (db == NULL)
         return false;
-
     db->set_query(
         "upDate power_war_statue_ranker set first_ranker=%d, second_ranker=%d, "
         "third_ranker=%d where server_id=0;",
@@ -301,7 +322,7 @@ bool TryHandleMythGmCommand(CUser* user, PacketBuf& packet)
 
     char verb[16];
     memset(verb, 0, sizeof(verb));
-    if (sscanf(cmdLine, "//%15s ", verb) != 1)
+    if (sscanf(cmdLine, "//%15s", verb) != 1)
     {
         packet.set_index(savedIdx);
         return false;
@@ -342,15 +363,10 @@ bool TryHandleMythGmCommand(CUser* user, PacketBuf& packet)
         }
         if (parsed == 3 && strcmp(sub, "set") == 0 && pos >= 1 && pos <= 3)
         {
-            int rankers[3] = {0, 0, 0};
-            if (GetRankerData(rankers))
+            if (UpdateRankerSlot(pos, characNo))
             {
-                rankers[pos - 1] = characNo;
-                if (SaveRankerData(rankers))
-                {
-                    GlobalData::s_power_manager->ClearMVPInfo();
-                    GlobalData::s_power_manager->LoadRankerInfo();
-                }
+                GlobalData::s_power_manager->ClearMVPInfo();
+                GlobalData::s_power_manager->LoadRankerInfo();
             }
             return true;
         }
@@ -411,12 +427,80 @@ bool TryHandleMythGmCommand(CUser* user, PacketBuf& packet)
             }
             else
             {
+                // MYTH70S2N_M6_FD_MAIL_SLOT_GUARD
                 ENUM_ITEMSPACE outSpace = static_cast<ENUM_ITEMSPACE>(0);
                 int slot = user->AddItem(
                     itemId, count, static_cast<eItemAddReason>(6), outSpace, 0);
-                user->SendUpdateItemList(
-                    static_cast<CUser::eSendTarget>(1), outSpace, slot);
+                if (slot >= 0)
+                {
+                    user->SendUpdateItemList(
+                        static_cast<CUser::eSendTarget>(1), outSpace, slot);
+                }
             }
+            return true;
+        }
+        packet.set_index(savedIdx);
+        return false;
+    }
+
+    // 6) //fd_cfg [reload] (MYTH70S2N_M6_GM_FD_CFG: live myth.cfg hot-reload & engine cap query)
+    if (strcmp(verb, "fd_cfg") == 0)
+    {
+        char sub[16];
+        memset(sub, 0, sizeof(sub));
+        const bool isReload = (sscanf(cmdLine, "//fd_cfg %15s", sub) == 1 &&
+                               strcmp(sub, "reload") == 0);
+        if (isReload)
+        {
+            Config::Get().Load(Config::Get().configPath.c_str());
+        }
+        const Config& c = Config::Get();
+        const unsigned int liveDmgCap = CHackLog_OverDamage::GetDungeonLimitMaxDamage();
+        const unsigned int liveTowerCap = CHackLog_OverDamage::GetDeathTowerLimitDamage();
+        const unsigned int liveBossCap = CHackLog_OverDamage::GetBossTowerLimitDamage();
+        const int liveMaxLv = (c.maxLevelOverride > 0) ? c.maxLevelOverride : 85;
+        const int liveExpRate = (c.expRatePercent > 0) ? c.expRatePercent : 100;
+        char msg[256];
+        snprintf(msg, sizeof(msg),
+            "[Myth70s2n] %s loaded=%d | dmgCap=%u(cfg=%u) tower=%u boss=%u | "
+            "maxLv=%d(cfg=%d) expRate=%d%% | sw=%d%d%d%d%d%d%d%d%d%d%d",
+            isReload ? "RELOAD" : "STATUS",
+            c.loaded ? 1 : 0,
+            liveDmgCap, c.overDamageLimit, liveTowerCap, liveBossCap,
+            liveMaxLv, c.maxLevelOverride, liveExpRate,
+            c.enableHeroDifficulty ? 1 : 0,
+            c.enableRetroSkillWindow ? 1 : 0,
+            c.enableEquipJewel ? 1 : 0,
+            c.suppressAvatarJewelSocket ? 1 : 0,
+            c.enableNpcFavor ? 1 : 0,
+            c.enableCharacBaseStat ? 1 : 0,
+            c.enableChampionMode ? 1 : 0,
+            c.enableAvatarPrivateStore ? 1 : 0,
+            c.enablePracticeMode ? 1 : 0,
+            c.enableStreetPvp ? 1 : 0,
+            c.expandPrivateStoreSlots ? 1 : 0);
+        SendClientMsgBox(user, msg);
+        return true;
+    }
+
+    // 7) //fd_exp <delta> (M6 native extensibility live exp-rate & max-level test)
+    if (strcmp(verb, "fd_exp") == 0)
+    {
+        int delta = 0;
+        if (sscanf(cmdLine, "//fd_exp %d", &delta) == 1 && delta > 0)
+        {
+            const int oldLv = user->get_charac_level();
+            const int oldExp = user->get_charac_exp();
+            int sp = 0, sfp = 0;
+            const bool leveledUp = user->gain_exp_sp(
+                delta, sp, sfp, static_cast<CUser::eExpAddReason>(0), 0, true);
+            const int newLv = user->get_charac_level();
+            const int newExp = user->get_charac_exp();
+            char msg[192];
+            snprintf(msg, sizeof(msg),
+                "[Myth70s2n] fd_exp req=%d -> lv:%d->%d exp:%d->%d (+%d) lvlUp=%d",
+                delta, oldLv, newLv, oldExp, newExp, newExp - oldExp, leveledUp ? 1 : 0);
+            SendClientMsgBox(user, msg);
             return true;
         }
         packet.set_index(savedIdx);
